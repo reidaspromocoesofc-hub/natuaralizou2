@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Compass, Search } from "lucide-react";
+import { ArrowRight, Compass, Home, Search } from "lucide-react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { SeoHead } from "../components/SeoHead";
@@ -62,7 +62,7 @@ export function NotFound() {
             Erro 404 · URL não encontrada ou removida na curadoria
           </p>
           <h1 className="mt-3 max-w-2xl font-serif text-4xl font-medium leading-[1.1] text-ink sm:text-5xl">
-            Este endereço não faz mais parte do portal
+            Esta página não existe mais
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-light">
             Durante a reconstrução do Naturalizou (acervo 2020–2026), páginas duplicadas foram redirecionadas diretamente (301) para guias completos e pautas fora do foco botânico foram removidas. Use a busca abaixo para encontrar o conteúdo atualizado.
@@ -97,8 +97,8 @@ export function NotFound() {
               to="/"
               className="inline-flex h-11 items-center gap-2 bg-forest px-6 text-sm font-medium text-paper transition-colors hover:bg-forest-soft"
             >
-              Voltar ao início
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Home className="h-4 w-4" aria-hidden="true" />
+              Home — ir para a página inicial
             </Link>
             <Link
               to="/acervo"
