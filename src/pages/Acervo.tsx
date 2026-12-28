@@ -101,6 +101,21 @@ export function Acervo() {
             </strong>{" "}
             redirecionamentos 301 diretos — sem cadeias nem duplos redirects.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/plano-restauracao"
+              className="inline-flex h-10 items-center gap-2 bg-forest px-5 text-sm font-medium text-paper transition-colors hover:bg-forest-soft"
+            >
+              <span>Ver plano completo de restauração</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/404"
+              className="inline-flex h-10 items-center border border-ink/20 px-5 text-sm font-medium text-ink transition-colors hover:border-forest hover:text-forest"
+            >
+              Ver página 404
+            </Link>
+          </div>
         </section>
 
         {/* Archive Metrics & Topic Breakdown */}

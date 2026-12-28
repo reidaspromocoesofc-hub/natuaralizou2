@@ -19,6 +19,7 @@ import { QuoteEmbed } from "../components/QuoteEmbed";
 import { ImageEmbed } from "../components/ImageEmbed";
 import { RecipeCard } from "../components/RecipeCard";
 import { FadeImage } from "../components/FadeImage";
+import { NotFound } from "./NotFound";
 import { cn } from "../lib/utils";
 
 export function Post() {
@@ -62,7 +63,7 @@ export function Post() {
     if (redirectTarget) {
       return <Navigate to={`/post/${redirectTarget}`} replace />;
     }
-    return <Navigate to="/" replace />;
+    return <NotFound />;
   }
 
   const saved = isBookmarked(article.slug);

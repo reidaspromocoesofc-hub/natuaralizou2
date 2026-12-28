@@ -5,6 +5,8 @@ import { chasReceitasArticles } from "./articlesChasReceitas";
 import { paisagismoHortaArticles } from "./articlesPaisagismoHorta";
 import { expansaoMeliPaisagismoArticles } from "./articlesExpansaoMeliPaisagismo";
 import { expansaoChasPlantasArticles } from "./articlesExpansaoChasPlantas";
+import { expansaoLote2ChasArticles } from "./articlesExpansaoLote2Chas";
+import { expansaoLote2PlantasArticles } from "./articlesExpansaoLote2Plantas";
 
 export type {
   Author,
@@ -33,6 +35,8 @@ export const articles = [
   ...paisagismoHortaArticles,
   ...expansaoMeliPaisagismoArticles,
   ...expansaoChasPlantasArticles,
+  ...expansaoLote2ChasArticles,
+  ...expansaoLote2PlantasArticles,
 ];
 
 export interface GalleryPhoto {
@@ -189,6 +193,69 @@ export const galleryPhotos: GalleryPhoto[] = [
     alt: "Mudas de ora-pro-nóbis propagadas em vasos de barro sobre bancada rústica",
     caption: "Estacas caulinares de Pereskia aculeata prontas para enraizamento leve.",
     location: "Frutas e Horta",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.boldoLeavesTea,
+    alt: "Folhas frescas de boldo-brasileiro ao lado de folhas secas de boldo-do-chile e xícara",
+    caption: "Distinção visual entre boldo-brasileiro fresco e boldo-do-chile seco.",
+    location: "Chás e Infusões",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.gingerTurmericTea,
+    alt: "Bule de vidro servindo infusão dourada de gengibre e cúrcuma com limão e pimenta-preta",
+    caption: "Decocção leve de rizomas frescos de gengibre e açafrão-da-terra.",
+    location: "Chás e Infusões",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.espinheiraCarquejaTea,
+    alt: "Ramos frescos de espinheira-santa e hastes secas aladas de carqueja junto ao bule",
+    caption: "Espinheira-santa (Monteverdia ilicifolia) e carqueja verdadeira do Sul e Sudeste.",
+    location: "Plantas Nativas",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.cinnamonCloveTea,
+    alt: "Caneca de vidro com chá de canela e cravo, cascas finas do Ceilão e fatia de maçã",
+    caption: "Cascas finas e macias de canela-do-ceilão (Cinnamomum verum).",
+    location: "Chás e Especiarias",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.dandelionHorsetailTea,
+    alt: "Folhas e flor amarela de dente-de-leão ao lado de hastes finas de cavalinha",
+    caption: "Dente-de-leão (PANC comestível) e hastes de cavalinha em infusão clara.",
+    location: "Chás e Infusões",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.lavenderGardenTea,
+    alt: "Maço de lavanda fresca ao lado de bule e xícara de cerâmica no jardim",
+    caption: "Flores de Lavandula angustifolia colhidas para infusão noturna suave.",
+    location: "Plantas e Flores",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.aroeiraRedBerries,
+    alt: "Ramo de aroeira-vermelha com cachos de pimenta-rosa sobre linho natural",
+    caption: "Schinus terebinthifolia: planta da RENISUS e pasto nobre para abelhas.",
+    location: "Plantas Nativas",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.brazilianBackyardFruits,
+    alt: "Cesta de palha com jabuticabas, pitangas e acerolas frescas no jardim",
+    caption: "Colheita doméstica de frutíferas brasileiras polinizadas por abelhas nativas.",
+    location: "Frutas e Horta",
+    aspect: "wide",
+  },
+  {
+    src: mediaAssets.aloeVeraPureGel,
+    alt: "Folha gorda de babosa aberta revelando gel transparente puro em tigela branca",
+    caption: "Gel translúcido de Aloe vera após descarte completo da aloína amarela.",
+    location: "Autocuidado",
     aspect: "standard",
   },
 ];

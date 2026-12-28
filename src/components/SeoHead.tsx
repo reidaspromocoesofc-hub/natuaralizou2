@@ -14,6 +14,7 @@ interface SeoHeadProps {
   publishedTime?: string;
   modifiedTime?: string;
   jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
 function setMetaTag(attr: "name" | "property", key: string, content: string) {
@@ -34,6 +35,7 @@ export function SeoHead({
   publishedTime,
   modifiedTime,
   jsonLd,
+  noindex = false,
 }: SeoHeadProps) {
   useEffect(() => {
     const finalTitle = buildPageTitle(title);
@@ -44,6 +46,7 @@ export function SeoHead({
 
     document.title = finalTitle;
     setMetaTag("name", "description", finalDesc);
+    setMetaTag("name", "robots", noindex ? "noindex, follow" : "index, follow");
     setMetaTag("property", "og:title", finalTitle);
     setMetaTag("property", "og:description", finalDesc);
     setMetaTag("property", "og:type", type);
@@ -81,7 +84,7 @@ export function SeoHead({
     } else if (script) {
       script.remove();
     }
-  }, [title, description, path, type, publishedTime, modifiedTime, jsonLd]);
+  }, [title, description, path, type, publishedTime, modifiedTime, jsonLd, noindex]);
 
   return null;
 }

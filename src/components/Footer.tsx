@@ -32,6 +32,12 @@ export function Footer() {
                 Acervo histórico
               </Link>
               <Link
+                to="/plano-restauracao"
+                className="w-fit text-sm text-ink-light transition-colors hover:text-forest"
+              >
+                Plano de restauração
+              </Link>
+              <Link
                 to="/meliponario"
                 className="w-fit text-sm text-ink-light transition-colors hover:text-forest"
               >
