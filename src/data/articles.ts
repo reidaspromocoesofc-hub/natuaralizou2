@@ -1,86 +1,126 @@
-export interface Author {
-  name: string;
-  avatar: string;
-  bio: string;
-  twitter?: string;
-  instagram?: string;
+import { mediaAssets } from "../assets/media";
+import type { ArticleCategory } from "../lib/editorial";
+import { meliponiculturaArticles } from "./articlesMeliponicultura";
+import { chasReceitasArticles } from "./articlesChasReceitas";
+import { paisagismoHortaArticles } from "./articlesPaisagismoHorta";
+
+export type {
+  Author,
+  RecipeIngredient,
+  RecipeSpec,
+  FactRow,
+  ArticleSection,
+  EditorialReference,
+  Article,
+} from "./articleTypes";
+export { defaultAuthor } from "./articleTypes";
+
+export const articleCategories: Array<ArticleCategory | "Todos"> = [
+  "Todos",
+  "Meliponicultura",
+  "Chás",
+  "Receitas Naturais",
+  "Paisagismo",
+  "Frutas e Horta",
+];
+
+export const articles = [
+  ...meliponiculturaArticles,
+  ...chasReceitasArticles,
+  ...paisagismoHortaArticles,
+];
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  location: string;
+  aspect: "wide" | "standard" | "portrait";
 }
 
-export interface Article {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  coverImage: string;
-  date: string;
-  readTime: string;
-  author: Author;
-  tags: string[];
-  content?: string; // We'll use components for the actual content rendering in the Post view, but this could hold markdown
-}
-
-export const defaultAuthor: Author = {
-  name: "Jane Doe",
-  avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop",
-  bio: "Documenting the quiet moments between the noise. A journal of travel, photography, and finding meaning in the everyday.",
-  twitter: "@janedoe",
-  instagram: "@jane.captures"
-};
-
-export const articles: Article[] = [
+export const galleryPhotos: GalleryPhoto[] = [
   {
-    id: "1",
-    slug: "the-art-of-slow-travel",
-    title: "The Art of Slow Travel: Finding Meaning in the In-Between",
-    excerpt: "Why rushing from landmark to landmark is ruining our ability to truly experience the world around us.",
-    coverImage: "https://picsum.photos/seed/slowtravel/1600/900",
-    date: "October 12, 2023",
-    readTime: "8 min read",
-    author: defaultAuthor,
-    tags: ["Travel", "Mindfulness", "Photography"]
+    src: mediaAssets.heroMeliponario,
+    alt: "Meliponário urbano cercado de lavanda e cosmos ao amanhecer",
+    caption: "Três caixas INPA ao sol da manhã entre canteiros de lavanda e cosmos.",
+    location: "Meliponicultura",
+    aspect: "wide",
   },
   {
-    id: "2",
-    slug: "analog-photography-digital-age",
-    title: "Embracing Analog in a Hyper-Digital Age",
-    excerpt: "There is something profoundly grounding about the mechanical click of a shutter and the anticipation of developing film.",
-    coverImage: "https://picsum.photos/seed/analog/1600/900",
-    date: "September 28, 2023",
-    readTime: "5 min read",
-    author: defaultAuthor,
-    tags: ["Photography", "Culture"]
+    src: mediaAssets.jataiMacro,
+    alt: "Abelha jataí dourada voando sobre flores de manjericão-roxo",
+    caption: "Operária de Tetragonisca angustula em coleta de pólen no manjericão-roxo.",
+    location: "Plantas e Flores",
+    aspect: "standard",
   },
   {
-    id: "3",
-    slug: "morning-rituals",
-    title: "Morning Rituals That Actually Work",
-    excerpt: "Beyond the 5 AM club: finding a morning routine that respects your natural rhythms rather than fighting them.",
-    coverImage: "https://picsum.photos/seed/morning/1600/900",
-    date: "September 15, 2023",
-    readTime: "6 min read",
-    author: defaultAuthor,
-    tags: ["Lifestyle", "Wellness"]
+    src: mediaAssets.urucuCapixabaForest,
+    alt: "Mata Atlântica de altitude no Espírito Santo com caixa rústica para uruçu-capixaba",
+    caption: "Habitat serrano de Melipona capixaba entre bromélias e neblina matinal.",
+    location: "Espírito Santo",
+    aspect: "wide",
   },
   {
-    id: "4",
-    slug: "architecture-of-silence",
-    title: "The Architecture of Silence",
-    excerpt: "Exploring spaces designed specifically to cultivate quiet and reflection in modern cities.",
-    coverImage: "https://picsum.photos/seed/silence/1600/900",
-    date: "August 30, 2023",
-    readTime: "10 min read",
-    author: defaultAuthor,
-    tags: ["Design", "Architecture", "Essays"]
+    src: mediaAssets.inpaBeehiveCraft,
+    alt: "Caixa racional modular de madeira modelo INPA sobre cavalete firme",
+    caption: "Estrutura modular INPA em madeira maciça com proteção física contra formigas.",
+    location: "Manejo Racional",
+    aspect: "standard",
   },
   {
-    id: "5",
-    slug: "taste-of-memory",
-    title: "The Taste of Memory",
-    excerpt: "How a simple bowl of broth transported me back to a rainy afternoon in Kyoto.",
-    coverImage: "https://picsum.photos/seed/memory/1600/900",
-    date: "August 12, 2023",
-    readTime: "4 min read",
-    author: defaultAuthor,
-    tags: ["Food", "Memoir"]
-  }
+    src: mediaAssets.teaRitual,
+    alt: "Bule de vidro com infusão dourada de capim-limão e camomila",
+    caption: "Infusão aromática com folhas frescas, camomila e mel cru de jataí.",
+    location: "Chás e Infusões",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.teaLeavesComparison,
+    alt: "Tigelas de cerâmica com chá branco, chá verde e chá preto com bergamota",
+    caption: "Três expressões da Camellia sinensis conforme o grau de oxidação.",
+    location: "Curadoria de Chás",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.botanicalRemedies,
+    alt: "Pomada artesanal de calêndula, cera de abelha e frascos âmbar",
+    caption: "Macerações de alecrim, calêndula e cera pura após envasamento.",
+    location: "Receitas Naturais",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.aloeHoneySkincare,
+    alt: "Folha de babosa fresca, pote de mel cru e ramos de alfazema",
+    caption: "Ingredientes frescos para cuidado suave da pele sem aditivos sintéticos.",
+    location: "Autocuidado",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.livingLandscape,
+    alt: "Caminho curvo de pedras entre sálvias, cosmos e frutíferas",
+    caption: "Corredor de polinizadores em quatro camadas de altura no fim da tarde.",
+    location: "Paisagismo",
+    aspect: "wide",
+  },
+  {
+    src: mediaAssets.compostBokashiGarden,
+    alt: "Húmus de minhoca escuro e úmido em cocho de madeira ao lado de mudas",
+    caption: "Solo vivo enriquecido com húmus de minhoca e cobertura seca.",
+    location: "Solo & Adubação",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.edibleGardenSunlit,
+    alt: "Canteiros elevados com acelga arco-íris, tomate-cereja, manjericão e calêndulas",
+    caption: "Jardim comestível de sol pleno integrando hortaliças e flores para abelhas.",
+    location: "Frutas e Horta",
+    aspect: "wide",
+  },
+  {
+    src: mediaAssets.authorPortrait,
+    alt: "Poda cuidadosa de alecrim dentro de estufa iluminada",
+    caption: "Poda de renovação de alecrim e preparo de mudas em vasos de barro.",
+    location: "Estufa & Cultivo",
+    aspect: "portrait",
+  },
 ];

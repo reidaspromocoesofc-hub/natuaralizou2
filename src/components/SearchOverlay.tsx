@@ -3,80 +3,134 @@ import { Search, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { articles } from "../data/articles";
+import {
+  countArticleWords,
+  estimateReadingTime,
+  filterArticles,
+  formatBrazilianDate,
+} from "../lib/editorial";
 
 interface SearchOverlayProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const suggestedTerms = ["Própolis", "Earl Grey", "Jataí", "Calêndula", "Paisagismo", "Guaco"];
+
 export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState("");
-  
+
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       setQuery("");
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
-    return () => { document.body.style.overflow = 'unset'; };
+    return () => {
+      document.body.style.overflow = "unset";
+    };
   }, [isOpen]);
 
-  const results = query.length > 1 
-    ? articles.filter(a => 
-        a.title.toLowerCase().includes(query.toLowerCase()) || 
-        a.excerpt.toLowerCase().includes(query.toLowerCase()) ||
-        a.tags.some(t => t.toLowerCase().includes(query.toLowerCase()))
-      )
-    : [];
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
+  const results = query.trim().length > 0 ? filterArticles(articles, "Todos", query) : [];
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Buscar no Naturalizou"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] bg-paper/95 backdrop-blur-md flex flex-col"
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[100] flex flex-col bg-paper/98 backdrop-blur-sm"
         >
-          <div className="flex justify-end p-6">
-            <button onClick={onClose} className="p-2 text-ink-light hover:text-ink transition-colors">
-              <X className="h-8 w-8" />
+          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-end px-4 sm:px-6 lg:px-8">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar busca"
+              className="inline-flex h-10 w-10 items-center justify-center text-ink-light transition-colors hover:text-ink cursor-pointer"
+            >
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          
-          <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-24">
-            <div className="mx-auto max-w-3xl pt-12">
-              <div className="relative">
-                <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-8 w-8 text-ink-light" />
-                <input 
-                  type="text" 
-                  placeholder="Search articles, topics..." 
+
+          <div className="flex-1 overflow-y-auto px-4 pb-24 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl pt-8 sm:pt-14">
+              <label htmlFor="search-input" className="block text-sm text-ink-light mb-3">
+                Pesquise por planta, abelha, chá ou receita
+              </label>
+              <div className="relative flex items-center border-b border-ink/30 focus-within:border-forest transition-colors">
+                <Search className="h-6 w-6 shrink-0 text-ink-light" aria-hidden="true" />
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Ex.: Jataí, guaco, calêndula..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   autoFocus
-                  className="w-full bg-transparent border-b-2 border-ink/20 py-4 pl-12 pr-4 text-3xl font-serif text-ink placeholder:text-ink/30 focus:border-accent focus:outline-none transition-colors"
+                  className="w-full bg-transparent py-4 pl-4 pr-2 font-serif text-2xl text-ink placeholder:text-ink/35 focus:outline-none sm:text-3xl"
                 />
               </div>
-              
-              <div className="mt-16 flex flex-col gap-8">
-                {query.length > 1 && results.length === 0 && (
-                  <p className="text-ink-light text-lg">No results found for "{query}".</p>
+
+              {query.trim().length === 0 && (
+                <div className="mt-8">
+                  <p className="mb-3 text-xs text-ink-light">Sugestões rápidas</p>
+                  <div className="flex flex-wrap gap-2">
+                    {suggestedTerms.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                        className="border border-ink/15 px-3 py-1.5 text-sm text-ink transition-colors hover:border-forest hover:bg-forest hover:text-paper cursor-pointer"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-12 flex flex-col divide-y divide-ink/10">
+                {query.trim().length > 0 && results.length === 0 && (
+                  <p className="py-6 text-base text-ink-light">
+                    Nenhum artigo encontrado para &ldquo;{query}&rdquo;.
+                  </p>
                 )}
-                {results.map((article, idx) => (
-                  <motion.div 
+
+                {results.map((article) => (
+                  <Link
                     key={article.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.05 }}
+                    to={`/post/${article.slug}`}
+                    onClick={onClose}
+                    className="group py-6 transition-colors"
                   >
-                    <Link to={`/post/${article.slug}`} onClick={onClose} className="group block">
-                      <span className="text-xs font-medium uppercase tracking-wider text-accent mb-2 block">{article.tags[0]}</span>
-                      <h3 className="font-serif text-2xl text-ink group-hover:text-accent transition-colors mb-2">{article.title}</h3>
-                      <p className="text-ink-light line-clamp-2">{article.excerpt}</p>
-                    </Link>
-                  </motion.div>
+                    <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs text-ink-light">
+                      <span className="text-honey font-medium">{article.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatBrazilianDate(article.isoDate)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{estimateReadingTime(countArticleWords(article))}</span>
+                    </div>
+                    <h3 className="font-serif text-2xl text-ink transition-colors group-hover:text-forest">
+                      {article.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-light">
+                      {article.excerpt}
+                    </p>
+                  </Link>
                 ))}
               </div>
             </div>

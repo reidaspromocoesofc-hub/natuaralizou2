@@ -8,22 +8,25 @@ interface MenuOverlayProps {
   onClose: () => void;
 }
 
+const links = [
+  { name: "Início", path: "/" },
+  { name: "Acervo histórico", path: "/acervo" },
+  { name: "Abelhas sem Ferrão", path: "/meliponario" },
+  { name: "Galeria Botânica", path: "/galeria" },
+  { name: "Sobre e Caderno", path: "/sobre" },
+];
+
 export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
-    return () => { document.body.style.overflow = 'unset'; };
+    return () => {
+      document.body.style.overflow = "unset";
+    };
   }, [isOpen]);
-
-  const links = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Essays", path: "/" },
-    { name: "Photography", path: "/photography" },
-  ];
 
   return (
     <AnimatePresence>
@@ -33,50 +36,52 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 z-[90] bg-ink/20 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] bg-ink/30 backdrop-blur-xs"
+            aria-hidden="true"
           />
-          <motion.div
-            initial={{ x: "-100%" }}
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu de navegação"
+            initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 left-0 z-[100] w-full max-w-sm bg-paper shadow-2xl flex flex-col"
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-y-0 right-0 z-[100] flex w-full max-w-xs flex-col bg-paper shadow-2xl"
           >
-            <div className="flex justify-between items-center p-6 border-b border-ink/5">
-              <span className="font-serif text-lg font-semibold tracking-wide">MENU</span>
-              <button onClick={onClose} className="p-2 text-ink-light hover:text-ink transition-colors">
-                <X className="h-6 w-6" />
+            <div className="flex h-16 items-center justify-between border-b border-ink/10 px-6">
+              <span className="font-serif text-lg font-semibold text-forest">
+                Naturalizou
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar menu"
+                className="inline-flex h-10 w-10 items-center justify-center text-ink-light transition-colors hover:text-ink cursor-pointer"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            
-            <nav className="flex-1 overflow-y-auto p-8 flex flex-col gap-8 justify-center">
-              {links.map((link, idx) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1 + idx * 0.1 }}
+
+            <nav className="flex flex-1 flex-col justify-center gap-6 px-8">
+              {links.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={onClose}
+                  className="font-serif text-3xl text-ink transition-colors hover:text-forest"
                 >
-                  <Link 
-                    to={link.path} 
-                    onClick={onClose}
-                    className="font-serif text-4xl text-ink hover:text-accent transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </motion.div>
+                  {link.name}
+                </Link>
               ))}
             </nav>
-            
-            <div className="p-8 border-t border-ink/5">
-              <div className="flex gap-4 text-sm font-medium uppercase tracking-wider text-ink-light">
-                <a href="#" className="hover:text-accent transition-colors">Twitter</a>
-                <a href="#" className="hover:text-accent transition-colors">Instagram</a>
-              </div>
+
+            <div className="border-t border-ink/10 px-8 py-6 text-xs text-ink-light">
+              Diário de botânica, chás, paisagismo e meliponicultura.
             </div>
-          </motion.div>
+          </motion.aside>
         </>
       )}
     </AnimatePresence>

@@ -1,81 +1,106 @@
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { Bookmark } from "lucide-react";
 import type { Article } from "../data/articles";
+import {
+  countArticleWords,
+  estimateReadingTime,
+  formatBrazilianDate,
+} from "../lib/editorial";
 import { cn } from "../lib/utils";
 import { FadeImage } from "./FadeImage";
 
 interface ArticleCardProps {
   article: Article;
   featured?: boolean;
-  index: number;
+  saved?: boolean;
 }
 
-export function ArticleCard({ article, featured = false, index }: ArticleCardProps) {
+export function ArticleCard({
+  article,
+  featured = false,
+  saved = false,
+}: ArticleCardProps) {
+  const readTime = estimateReadingTime(countArticleWords(article));
+
   return (
-    <motion.article 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+    <article
       className={cn(
-        "group flex flex-col gap-6",
-        featured ? "md:flex-row md:items-center md:gap-12" : ""
+        "group flex flex-col",
+        featured
+          ? "gap-8 border-b border-ink/10 pb-12 lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-12"
+          : "h-full gap-5"
       )}
     >
-      <Link 
-        to={`/post/${article.slug}`} 
+      <Link
+        to={`/post/${article.slug}`}
         className={cn(
-          "block overflow-hidden rounded-sm bg-ink/5",
-          featured ? "aspect-[16/9] md:aspect-[4/3] md:w-3/5" : "aspect-[4/3] w-full"
+          "block overflow-hidden bg-paper-soft",
+          featured
+            ? "aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]"
+            : "aspect-[4/3] w-full"
         )}
       >
-        <FadeImage 
-          src={article.coverImage} 
-          alt={article.title} 
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover group-hover:scale-105"
-          loading="lazy"
+        <FadeImage
+          src={article.coverImage}
+          alt={article.coverAlt}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          loading={featured ? "eager" : "lazy"}
         />
       </Link>
-      
-      <div className={cn(
-        "flex flex-col",
-        featured ? "md:w-2/5" : ""
-      )}>
-        <div className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-ink-light">
-          <span>{article.date}</span>
-          <span className="h-1 w-1 rounded-full bg-ink/20"></span>
-          <span>{article.tags[0]}</span>
+
+      <div
+        className={cn(
+          "flex flex-col",
+          featured ? "justify-center lg:col-span-5" : "flex-1"
+        )}
+      >
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-ink-light">
+          <span className="font-medium text-honey">{article.category}</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={article.isoDate}>{formatBrazilianDate(article.isoDate)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readTime}</span>
+          {saved && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-forest font-medium">
+                <Bookmark className="h-3 w-3 fill-current" aria-hidden="true" />
+                Salvo
+              </span>
+            </>
+          )}
         </div>
-        
-        <Link to={`/post/${article.slug}`} className="group-hover:text-accent transition-colors">
-          <h2 className={cn(
-            "font-serif leading-tight text-ink",
-            featured ? "text-3xl md:text-5xl mb-4" : "text-2xl mb-3"
-          )}>
+
+        <Link to={`/post/${article.slug}`} className="block">
+          <h2
+            className={cn(
+              "font-serif leading-tight text-ink transition-colors duration-200 group-hover:text-forest",
+              featured ? "mb-4 text-3xl sm:text-4xl lg:text-[2.6rem]" : "mb-3 text-2xl"
+            )}
+          >
             {article.title}
           </h2>
         </Link>
-        
-        <p className={cn(
-          "text-ink-light leading-relaxed",
-          featured ? "text-lg mb-6" : "text-sm mb-4 line-clamp-3"
-        )}>
+
+        <p
+          className={cn(
+            "leading-relaxed text-ink-light",
+            featured ? "mb-7 text-base sm:text-lg" : "mb-5 line-clamp-3 text-sm"
+          )}
+        >
           {article.excerpt}
         </p>
-        
-        <div className="mt-auto flex items-center gap-3">
-          <FadeImage 
-            src={article.author.avatar} 
-            alt={article.author.name}
-            referrerPolicy="no-referrer"
-            className="h-8 w-8 rounded-full object-cover grayscale"
-          />
-          <div className="flex flex-col">
-            <span className="text-xs font-medium">{article.author.name}</span>
-            <span className="text-xs text-ink-light">{article.readTime}</span>
-          </div>
+
+        <div className="mt-auto flex items-center justify-between border-t border-ink/10 pt-4 text-xs text-ink-light">
+          <span className="font-medium text-ink">{article.author.name}</span>
+          <Link
+            to={`/post/${article.slug}`}
+            className="font-medium text-forest transition-colors hover:text-honey"
+          >
+            {article.recipe ? "Ver receita →" : "Ler guia completo →"}
+          </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

@@ -1,6 +1,4 @@
-import { motion } from "motion/react";
 import { useState } from "react";
-import { cn } from "../lib/utils";
 import { Lightbox } from "./Lightbox";
 import { FadeImage } from "./FadeImage";
 
@@ -8,46 +6,41 @@ interface ImageEmbedProps {
   src: string;
   alt: string;
   caption?: string;
-  size?: "default" | "wide" | "full";
+  figureNumber?: string;
 }
 
-export function ImageEmbed({ src, alt, caption, size = "default" }: ImageEmbedProps) {
+export function ImageEmbed({ src, alt, caption, figureNumber }: ImageEmbedProps) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   return (
     <>
-      <motion.figure 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={cn(
-          "my-16 mx-auto",
-          size === "default" && "max-w-4xl px-4 sm:px-6 lg:px-8",
-          size === "wide" && "max-w-6xl px-4 sm:px-6 lg:px-8",
-          size === "full" && "w-full max-w-none"
-        )}
-      >
-        <button 
+      <figure className="my-12">
+        <button
+          type="button"
           onClick={() => setIsLightboxOpen(true)}
-          className="w-full overflow-hidden rounded-sm bg-ink/5 cursor-zoom-in group"
+          aria-label={`Ampliar imagem: ${alt}`}
+          className="group block w-full overflow-hidden bg-paper-soft cursor-zoom-in"
         >
-          <FadeImage 
-            src={src} 
-            alt={alt} 
-            referrerPolicy="no-referrer"
-            className="w-full h-auto object-cover group-hover:scale-[1.02]"
+          <FadeImage
+            src={src}
+            alt={alt}
+            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             loading="lazy"
           />
         </button>
         {caption && (
-          <figcaption className="mt-4 text-center text-sm italic text-ink-light max-w-2xl mx-auto px-4">
-            {caption}
+          <figcaption className="mt-3 flex flex-wrap items-baseline gap-2 font-serif text-xs italic text-ink-light sm:text-sm">
+            {figureNumber && (
+              <span className="not-italic font-mono text-xs text-forest">
+                {figureNumber}
+              </span>
+            )}
+            <span>{caption}</span>
           </figcaption>
         )}
-      </motion.figure>
+      </figure>
 
-      <Lightbox 
+      <Lightbox
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
         src={src}

@@ -1,88 +1,82 @@
-import { motion } from "motion/react";
 import { useState } from "react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { SeoHead } from "../components/SeoHead";
 import { Lightbox } from "../components/Lightbox";
 import { FadeImage } from "../components/FadeImage";
-
-const photos = [
-  { src: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=800&h=1200&fit=crop", width: 800, height: 1200, alt: "Urban landscape", caption: "Tokyo, 2023" },
-  { src: "https://images.unsplash.com/photo-1531366936337-77850807abf8?q=80&w=1200&h=800&fit=crop", width: 1200, height: 800, alt: "Mountain range", caption: "Swiss Alps" },
-  { src: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&h=800&fit=crop", width: 800, height: 800, alt: "Coffee shop", caption: "Morning rituals" },
-  { src: "https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1200&h=1600&fit=crop", width: 1200, height: 1600, alt: "Street photography", caption: "Shadows and light" },
-  { src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&h=1000&fit=crop", width: 800, height: 1000, alt: "Portrait", caption: "Strangers" },
-  { src: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=1600&h=900&fit=crop", width: 1600, height: 900, alt: "Ocean waves", caption: "Pacific coast" },
-  { src: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=800&h=800&fit=crop", width: 800, height: 800, alt: "Architecture", caption: "Concrete geometry" },
-  { src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000&h=1200&fit=crop", width: 1000, height: 1200, alt: "Forest path", caption: "Into the woods" },
-  { src: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=1200&h=800&fit=crop", width: 1200, height: 800, alt: "Desert dunes", caption: "Golden hour" },
-  { src: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=800&h=1200&fit=crop", width: 800, height: 1200, alt: "City lights", caption: "Midnight" },
-  { src: "https://images.unsplash.com/photo-1505682634904-d7c8d95cdc50?q=80&w=800&h=800&fit=crop", width: 800, height: 800, alt: "Still life", caption: "Details" },
-  { src: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1600&h=1200&fit=crop", width: 1600, height: 1200, alt: "Canyon", caption: "Vastness" },
-];
+import { galleryPhotos } from "../data/articles";
+import { cn } from "../lib/utils";
 
 export function Photography() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   return (
     <div className="flex min-h-screen flex-col bg-paper">
+      <SeoHead
+        title="Galeria botânica"
+        description="Registros fotográficos do meliponário, infusões, receitas naturais e jardins regenerativos do Naturalizou."
+        path="/galeria"
+      />
       <Header />
+
       <main className="flex-1">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-12"
-          >
-            <h1 className="font-serif text-5xl font-medium tracking-tight text-ink md:text-6xl">
-              Selected Works
-            </h1>
-            <p className="mt-4 text-lg text-ink-light max-w-2xl">
-              A collection of moments captured across different cities and landscapes. 
-              Focusing on light, shadow, and the quiet spaces in between.
-            </p>
-          </motion.div>
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pt-20">
+          <p className="text-xs font-medium text-honey">Caderno Visual</p>
+          <h1 className="mt-3 font-serif text-4xl font-medium text-ink sm:text-5xl">
+            Galeria botânica
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-light">
+            Registros do meliponário, das infusões matinais, dos preparos de bancada e das camadas do jardim regenerativo ao longo das estações.
+          </p>
         </div>
 
-        {/* Full Bleed Masonry Grid */}
-        <div className="w-full px-1 pb-1">
-          <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-1 space-y-1">
-            {photos.map((photo, idx) => (
-              <motion.button
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "100px" }}
-                transition={{ duration: 0.6, delay: (idx % 4) * 0.1 }}
-                onClick={() => setSelectedIndex(idx)}
-                className="group relative block w-full break-inside-avoid overflow-hidden bg-ink/5 cursor-zoom-in"
+        <section
+          aria-label="Fotografias do jardim e receitas"
+          className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8"
+        >
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {galleryPhotos.map((photo, idx) => (
+              <figure
+                key={photo.caption}
+                className={cn(
+                  "flex flex-col gap-3",
+                  photo.aspect === "wide" && "md:col-span-2 lg:col-span-2"
+                )}
               >
-                <FadeImage
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  className="w-full h-auto object-cover group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="absolute bottom-0 left-0 w-full p-6 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 text-left">
-                  <p className="text-paper font-serif text-lg tracking-wide">{photo.caption}</p>
-                </div>
-              </motion.button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(idx)}
+                  aria-label={`Ampliar foto: ${photo.caption}`}
+                  className="group block w-full overflow-hidden bg-paper-soft cursor-zoom-in"
+                >
+                  <FadeImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className={cn(
+                      "w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+                      photo.aspect === "wide" ? "aspect-[16/9]" : "aspect-[4/3]"
+                    )}
+                  />
+                </button>
+                <figcaption className="flex flex-col gap-0.5 text-sm">
+                  <span className="font-serif italic text-ink">{photo.caption}</span>
+                  <span className="text-xs text-ink-light">{photo.location}</span>
+                </figcaption>
+              </figure>
             ))}
           </div>
-        </div>
+        </section>
       </main>
+
       <Footer />
 
-      <Lightbox 
+      <Lightbox
         isOpen={selectedIndex !== null}
         onClose={() => setSelectedIndex(null)}
-        src={selectedIndex !== null ? photos[selectedIndex].src : ""}
-        alt={selectedIndex !== null ? photos[selectedIndex].alt : ""}
-        caption={selectedIndex !== null ? photos[selectedIndex].caption : ""}
+        src={selectedIndex !== null ? galleryPhotos[selectedIndex].src : ""}
+        alt={selectedIndex !== null ? galleryPhotos[selectedIndex].alt : ""}
+        caption={selectedIndex !== null ? galleryPhotos[selectedIndex].caption : ""}
       />
     </div>
   );

@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import type { Author } from "../data/articles";
+import { FadeImage } from "./FadeImage";
 
 interface AuthorInfoProps {
   author: Author;
@@ -6,24 +8,36 @@ interface AuthorInfoProps {
 
 export function AuthorInfo({ author }: AuthorInfoProps) {
   return (
-    <div className="mt-24 border-t border-ink/10 pt-12">
-      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:gap-8">
-        <img 
-          src={author.avatar} 
-          alt={author.name} 
-          referrerPolicy="no-referrer"
-          className="h-24 w-24 rounded-full object-cover grayscale"
-        />
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-          <h3 className="font-serif text-2xl font-medium tracking-tight text-ink">
-            Written by {author.name}
+    <div className="mt-20 border-t border-ink/10 pt-10">
+      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <div className="h-20 w-20 shrink-0 overflow-hidden bg-paper-soft">
+          <FadeImage
+            src={author.avatar}
+            alt={author.name}
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-ink-light">Escrito por</p>
+          <h3 className="font-serif text-2xl font-medium text-ink">
+            {author.name}
           </h3>
-          <p className="mt-3 max-w-md text-ink-light leading-relaxed">
+          <p className="max-w-xl text-sm leading-relaxed text-ink-light">
             {author.bio}
           </p>
-          <div className="mt-4 flex gap-4 text-sm font-medium uppercase tracking-wider text-ink-light">
-            {author.twitter && <a href="#" className="hover:text-accent transition-colors">Twitter</a>}
-            {author.instagram && <a href="#" className="hover:text-accent transition-colors">Instagram</a>}
+          <div className="mt-2 flex flex-wrap items-center gap-4 text-xs font-medium text-forest">
+            <Link to="/sobre" className="underline underline-offset-4 hover:text-honey transition-colors">
+              Sobre o Naturalizou
+            </Link>
+            <span aria-hidden="true" className="text-ink/25">·</span>
+            <a
+              href={author.facebook}
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink-light hover:text-forest transition-colors"
+            >
+              Facebook @Naturalizouofc
+            </a>
           </div>
         </div>
       </div>

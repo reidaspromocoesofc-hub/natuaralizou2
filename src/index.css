@@ -1,23 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  
-  --color-paper: #F9F8F6;
-  --color-ink: #1A1A1A;
-  --color-ink-light: #4A4A4A;
-  --color-accent: #D96C4A;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #F7F5F0;
+  --color-paper-soft: #EFECE5;
+  --color-ink: #1C211E;
+  --color-ink-light: #4D5850;
+  --color-forest: #156A18;
+  --color-forest-soft: #1F8222;
+  --color-honey: #A46218;
+  --color-honey-soft: #F2E7D5;
+  --color-sage: #DCE5DA;
+  --color-accent: #156A18;
 }
 
 @layer base {
-  body {
-    @apply bg-paper text-ink font-sans antialiased selection:bg-accent/20 selection:text-ink;
+  html {
+    scroll-behavior: smooth;
   }
-  
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased selection:bg-forest/15 selection:text-ink;
+    overflow-x: clip;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight;
+    text-wrap: balance;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.6rem;
+  line-height: 0.85;
+  font-weight: 500;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: var(--color-forest);
 }
