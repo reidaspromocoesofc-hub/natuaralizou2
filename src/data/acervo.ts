@@ -1,4 +1,6 @@
 import type { ArchiveFilterableEntry } from "../lib/editorial";
+import { articles } from "./articles";
+import { redirectRules } from "./redirects";
 
 export const ARCHIVE_SUMMARY = {
   totalArchivedUrls: 3000,
@@ -14,264 +16,38 @@ export const ARCHIVE_SUMMARY = {
   ],
 };
 
-export const archiveEntries: ArchiveFilterableEntry[] = [
-  // Published complete pillar articles (12)
-  {
-    slug: "propolis-de-abelhas-nativas-sem-ferrao-saude-sustentabilidade-e-um-mercado-promissor",
-    title: "Própolis de abelhas nativas sem ferrão: saúde, sustentabilidade e mercado",
-    category: "Meliponicultura",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "propolis-de-abelhas-nativas-sem-ferrao-saude-sustentabilidade-e-um-mercado-promissor",
-    note: "Artigo completo reescrito com depoimentos do arquivo original e fontes Embrapa.",
-  },
-  {
-    slug: "abelha-jatai-tetragonisca-angustula-o-guia-definitivo-da-abelha-dos-iniciantes",
-    title: "Abelha jataí (Tetragonisca angustula): guia completo para iniciantes",
-    category: "Meliponicultura",
-    year: "2025",
-    status: "publicado",
-    targetSlug: "abelha-jatai-tetragonisca-angustula-o-guia-definitivo-da-abelha-dos-iniciantes",
-    note: "Guia completo com comportamento do pito, forrageio e criação ética urbana.",
-  },
-  {
-    slug: "mulheres-na-meliponicultura-conectando-sustentabilidade-empreendedorismo-e-empoderamento-feminino",
-    title: "Mulheres na meliponicultura e a conservação da uruçu-capixaba",
-    category: "Meliponicultura",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "mulheres-na-meliponicultura-conectando-sustentabilidade-empreendedorismo-e-empoderamento-feminino",
-    note: "Reportagem aprofundada unindo Melipona capixaba, AMECAP-ES e projetos capixabas.",
-  },
-  {
-    slug: "caixas-racionais-o-guia-para-escolher-o-lar-perfeito-para-suas-abelhas",
-    title: "Caixas racionais e cavaletes: proteção térmica, umidade e formigas",
-    category: "Meliponicultura",
-    year: "2025",
-    status: "publicado",
-    targetSlug: "caixas-racionais-o-guia-para-escolher-o-lar-perfeito-para-suas-abelhas",
-    note: "Artigo completo consolidando caixas INPA e a importância dos cavaletes.",
-  },
-  {
-    slug: "cha-earl-grey-descubra-os-segredos-e-beneficios-dessa-bebida-classica",
-    title: "Chá Earl Grey: origem, benefícios reais e preparo sem amargor",
-    category: "Chás",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "cha-earl-grey-descubra-os-segredos-e-beneficios-dessa-bebida-classica",
-    note: "Artigo completo com receita escalável e guia de cafeína/temperatura.",
-  },
-  {
-    slug: "cha-branco-ou-cha-verde-descubra-qual-e-a-melhor-opcao-para-a-saude",
-    title: "Chá branco, verde e vermelho: diferenças, oxidação e temperatura ideal",
-    category: "Chás",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "cha-branco-ou-cha-verde-descubra-qual-e-a-melhor-opcao-para-a-saude",
-    note: "Pilar definitivo reunindo todas as pautas de Camellia sinensis do acervo.",
-  },
-  {
-    slug: "7-chas-calmantes-para-reduzir-a-ansiedade-naturalmente",
-    title: "Camomila, erva-doce e capim-limão: guia prático de infusões calmantes",
-    category: "Chás",
-    year: "2025",
-    status: "publicado",
-    targetSlug: "7-chas-calmantes-para-reduzir-a-ansiedade-naturalmente",
-    note: "Revisado segundo diretrizes YMYL (sem promessas médicas exageradas).",
-  },
-  {
-    slug: "xarope-guaco-mel-jatai-e-decoccao-mulungu",
-    title: "Xarope caseiro de guaco com mel cru e decocção de mulungu (RENISUS)",
-    category: "Receitas Naturais",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "xarope-guaco-mel-jatai-e-decoccao-mulungu",
-    note: "Guia fitoterápico responsável explicando infusão vs decocção e contraindicações.",
-  },
-  {
-    slug: "babosa-mel-e-alfazema-como-preparar-um-hidratante-cicatrizante",
-    title: "Pomada de calêndula com cera de abelha e hidratante de babosa com mel",
-    category: "Receitas Naturais",
-    year: "2025",
-    status: "publicado",
-    targetSlug: "babosa-mel-e-alfazema-como-preparar-um-hidratante-cicatrizante",
-    note: "Consolida receitas de autocuidado natural com mel, ervas e cera.",
-  },
-  {
-    slug: "cronograma-manutencao-para-paisagismo-residencial",
-    title: "Cronograma de manutenção para paisagismo residencial e jardim de mel",
-    category: "Paisagismo",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "cronograma-manutencao-para-paisagismo-residencial",
-    note: "Guia sazonal com quatro camadas de floração e controle natural de pragas.",
-  },
-  {
-    slug: "adubacao-organica-em-paisagismo-dicas-para-um-jardim-mais-saudavel",
-    title: "Adubação orgânica, bokashi e minhocário doméstico para solo vivo",
-    category: "Paisagismo",
-    year: "2026",
-    status: "publicado",
-    targetSlug: "adubacao-organica-em-paisagismo-dicas-para-um-jardim-mais-saudavel",
-    note: "Consolida compostagem, húmus de minhoca e bokashi com base na Embrapa.",
-  },
-  {
-    slug: "2024-o-ano-dos-jardins-comestiveis",
-    title: "Jardins comestíveis e hortaliças de sol pleno junto a flores para abelhas",
-    category: "Frutas e Horta",
-    year: "2024",
-    status: "publicado",
-    targetSlug: "2024-o-ano-dos-jardins-comestiveis",
-    note: "Une acelga arco-íris, tomate-cereja, ervas culinárias e pasto meliponícola.",
-  },
+function formatLegacyTitle(slug: string): string {
+  const cleaned = slug.replace(/-2$/, " (duplicata -2)").replace(/-/g, " ");
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
 
-  // Consolidated URLs (avoiding Scaled Content Abuse / duplicates)
-  {
-    slug: "a-importancia-dos-cavaletes-protegendo-suas-colmeias-de-umidade-e-pragas",
-    title: "A importância dos cavaletes protegendo suas colmeias de umidade e pragas",
-    category: "Meliponicultura",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "caixas-racionais-o-guia-para-escolher-o-lar-perfeito-para-suas-abelhas",
-    note: "Incorporado ao guia completo de caixas racionais e cavaletes.",
-  },
-  {
-    slug: "as-5-melhores-especies-de-abelhas-nativas-para-quem-esta-comecando",
-    title: "As 5 melhores espécies de abelhas nativas para quem está começando",
-    category: "Meliponicultura",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "abelha-jatai-tetragonisca-angustula-o-guia-definitivo-da-abelha-dos-iniciantes",
-    note: "Consolidado no guia da Jataí e na página comparativa /meliponario.",
-  },
-  {
-    slug: "geopropolis-da-melipona-capixaba-ciencia-e-biodiversidade",
-    title: "Geoprópolis da Melipona capixaba: ciência e biodiversidade no Espírito Santo",
-    category: "Meliponicultura",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "mulheres-na-meliponicultura-conectando-sustentabilidade-empreendedorismo-e-empoderamento-feminino",
-    note: "Consolidado no especial da uruçu-capixaba e no artigo de própolis de ANSF.",
-  },
-  {
-    slug: "cha-branco-emagrece-descubra-como-essa-bebida-pode-acelerar-seu-metabolismo",
-    title: "Chá branco emagrece: benefícios e metabolismo",
-    category: "Chás",
-    year: "2026",
-    status: "consolidado",
-    targetSlug: "cha-branco-ou-cha-verde-descubra-qual-e-a-melhor-opcao-para-a-saude",
-    note: "Unificado para evitar canibalização de palavras-chave e alegações exageradas.",
-  },
-  {
-    slug: "cha-branco-descubra-os-incriveis-beneficios-para-sua-saude-e-pele",
-    title: "Chá branco: benefícios para saúde e pele",
-    category: "Chás",
-    year: "2026",
-    status: "consolidado",
-    targetSlug: "cha-branco-ou-cha-verde-descubra-qual-e-a-melhor-opcao-para-a-saude",
-    note: "Consolidado no pilar completo de Camellia sinensis.",
-  },
-  {
-    slug: "cha-vermelho-beneficios-como-fazer-e-para-que-serve",
-    title: "Chá vermelho: benefícios, como fazer e para que serve",
-    category: "Chás",
-    year: "2026",
-    status: "consolidado",
-    targetSlug: "cha-branco-ou-cha-verde-descubra-qual-e-a-melhor-opcao-para-a-saude",
-    note: "Integrado à tabela comparativa entre branco, verde, vermelho e Earl Grey.",
-  },
-  {
-    slug: "cha-branco-gelado-refrescancia-e-saude-em-um-copo",
-    title: "Chá branco gelado: refrescância e saúde",
-    category: "Chás",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "cha-branco-ou-cha-verde-descubra-qual-e-a-melhor-opcao-para-a-saude",
-    note: "Unificado com método de extração a frio (cold brew) no artigo principal.",
-  },
-  {
-    slug: "5-beneficios-da-erva-doce-para-a-sua-saude",
-    title: "Benefícios da erva-doce para a saúde (duplicado com versão 6 benefícios)",
-    category: "Chás",
-    year: "2024",
-    status: "consolidado",
-    targetSlug: "7-chas-calmantes-para-reduzir-a-ansiedade-naturalmente",
-    note: "Mesclado ao guia prático de infusões calmantes.",
-  },
-  {
-    slug: "7-beneficios-da-erva-camomila-para-a-saude-e-como-usa-la",
-    title: "7 benefícios da camomila e como usar",
-    category: "Chás",
-    year: "2024",
-    status: "consolidado",
-    targetSlug: "7-chas-calmantes-para-reduzir-a-ansiedade-naturalmente",
-    note: "Mesclado ao guia completo de infusões sem cafeína.",
-  },
-  {
-    slug: "babosa-mel-e-alfazema-guia-para-um-hidratante-cicatrizante-e-anti-idade",
-    title: "Babosa, mel e alfazema: guia hidratante (URL duplicada)",
-    category: "Receitas Naturais",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "babosa-mel-e-alfazema-como-preparar-um-hidratante-cicatrizante",
-    note: "Duplicata exata unificada em única URL canônica.",
-  },
-  {
-    slug: "cacau-mel-e-azeite-como-preparar-um-hidratante-emoliente-para-o-rosto-2",
-    title: "Cacau, mel e azeite: hidratante facial (-2 duplicado)",
-    category: "Receitas Naturais",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "babosa-mel-e-alfazema-como-preparar-um-hidratante-cicatrizante",
-    note: "Duplicata com sufixo -2 removida e consolidada em receitas tópicas.",
-  },
-  {
-    slug: "adubo-bokashi-plus-o-melhor-para-suas-plantas-em-2025",
-    title: "Adubo bokashi: uso em vasos e jardins",
-    category: "Paisagismo",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "adubacao-organica-em-paisagismo-dicas-para-um-jardim-mais-saudavel",
-    note: "Integrado ao guia de adubação orgânica, bokashi e minhocário.",
-  },
-  {
-    slug: "aprenda-a-fazer-um-minhocario-sustentavel-e-transforme-residuos-organicos-em-adubo-de-qualidade",
-    title: "Aprenda a fazer um minhocário sustentável",
-    category: "Paisagismo",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "adubacao-organica-em-paisagismo-dicas-para-um-jardim-mais-saudavel",
-    note: "Incorporado ao pilar de solo vivo e compostagem doméstica.",
-  },
-  {
-    slug: "controle-de-pragas-em-jardins-paisagisticos-dicas-para-proteger-suas-plantas",
-    title: "Controle de pragas em jardins paisagísticos",
-    category: "Paisagismo",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "cronograma-manutencao-para-paisagismo-residencial",
-    note: "Incorporado à seção de manejo ecológico sem agrotóxicos.",
-  },
-  {
-    slug: "acelga-arco-iris-descubra-como-cultivar-e-cuidar-dessa-hortalica-colorida",
-    title: "Acelga arco-íris: como cultivar e cuidar",
-    category: "Frutas e Horta",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "2024-o-ano-dos-jardins-comestiveis",
-    note: "Consolidado junto a outras hortaliças de sol pleno.",
-  },
-  {
-    slug: "as-melhores-hortalicas-para-cultivar-sob-sol-pleno-em-sua-horta",
-    title: "Melhores hortaliças para cultivar sob sol pleno",
-    category: "Frutas e Horta",
-    year: "2025",
-    status: "consolidado",
-    targetSlug: "2024-o-ano-dos-jardins-comestiveis",
-    note: "Unificado no guia de jardins comestíveis em canteiros e vasos.",
-  },
+const articleBySlug = new Map(articles.map((article) => [article.slug, article]));
 
-  // Removed / pruned off-topic pages (Google Site Focus / Spam Policy)
+const publishedEntries: ArchiveFilterableEntry[] = articles.map((article) => ({
+  slug: article.slug,
+  title: article.title,
+  category: article.category,
+  year: article.isoDate.slice(0, 4),
+  status: "publicado",
+  targetSlug: article.slug,
+  note: article.references[0]?.note ?? "Guia pilar completo e revisado.",
+}));
+
+const consolidatedEntries: ArchiveFilterableEntry[] = redirectRules.map((rule) => {
+  const target = articleBySlug.get(rule.toSlug);
+  const yearMatch = rule.fromSlug.match(/\b(202[0-6])\b/);
+  return {
+    slug: rule.fromSlug,
+    title: formatLegacyTitle(rule.fromSlug),
+    category: target?.category ?? "Fora do foco",
+    year: yearMatch ? yearMatch[1] : target?.isoDate.slice(0, 4) ?? "2025",
+    status: "consolidado",
+    targetSlug: rule.toSlug,
+    note: rule.reason,
+  };
+});
+
+const removedEntries: ArchiveFilterableEntry[] = [
   {
     slug: "como-aplicar-inteligencia-artificial-em-pequenos-negocios-hoje",
     title: "Como aplicar inteligência artificial em pequenos negócios hoje",
@@ -304,4 +80,10 @@ export const archiveEntries: ArchiveFilterableEntry[] = [
     status: "removido",
     note: "Podado conforme diretrizes de conteúdo útil e foco temático.",
   },
+];
+
+export const archiveEntries: ArchiveFilterableEntry[] = [
+  ...publishedEntries,
+  ...consolidatedEntries,
+  ...removedEntries,
 ];

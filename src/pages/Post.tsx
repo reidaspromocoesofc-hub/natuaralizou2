@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { Bookmark, ChevronRight, Info } from "lucide-react";
 import { articles } from "../data/articles";
+import { redirectRules } from "../data/redirects";
+import { resolveRedirectTarget } from "../lib/redirects";
 import {
   countArticleWords,
   estimateReadingTime,
@@ -54,6 +56,12 @@ export function Post() {
   }, [article, wordCount]);
 
   if (!article) {
+    const redirectTarget = slug
+      ? resolveRedirectTarget(slug, redirectRules)
+      : null;
+    if (redirectTarget) {
+      return <Navigate to={`/post/${redirectTarget}`} replace />;
+    }
     return <Navigate to="/" replace />;
   }
 

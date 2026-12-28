@@ -11,6 +11,15 @@ import aloeHoneySkincare from "./images/aloe_honey_skincare_1798432694053.jpg";
 import compostBokashiGarden from "./images/compost_bokashi_garden_1798432694879.jpg";
 import edibleGardenSunlit from "./images/edible_garden_sunlit_1798432694294.jpg";
 import chamomileLemongrassTea from "./images/chamomile_lemongrass_tea_1798433167885.jpg";
+import mandacaiaEntrance from "./images/mandacaia_bee_entrance_1798434542165.jpg";
+import baitHiveForest from "./images/bait_hive_forest_tree_1798434542693.jpg";
+import nativeHoneyPots from "./images/native_honey_pots_cerume_1798434543108.jpg";
+import hibiscusTeaRuby from "./images/hibiscus_tea_ruby_glass_1798434543478.jpg";
+import ervaBaleeiraBranch from "./images/erva_baleeira_branch_1798434543852.jpg";
+import oraProNobisCuttings from "./images/ora_pro_nobis_cuttings_1798434555009.jpg";
+import rosemaryInfusion from "./images/rosemary_herb_infusion_1798434554717.jpg";
+import pollinatorHotel from "./images/pollinator_insect_hotel_1798434556331.jpg";
+import freshMintTea from "./images/fresh_mint_tea_garden_1798434556074.jpg";
 
 export const mediaAssets = {
   heroMeliponario,
@@ -26,4 +35,13 @@ export const mediaAssets = {
   compostBokashiGarden,
   edibleGardenSunlit,
   chamomileLemongrassTea,
+  mandacaiaEntrance,
+  baitHiveForest,
+  nativeHoneyPots,
+  hibiscusTeaRuby,
+  ervaBaleeiraBranch,
+  oraProNobisCuttings,
+  rosemaryInfusion,
+  pollinatorHotel,
+  freshMintTea,
 } as const;

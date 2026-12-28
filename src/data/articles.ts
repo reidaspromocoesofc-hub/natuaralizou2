@@ -3,6 +3,8 @@ import type { ArticleCategory } from "../lib/editorial";
 import { meliponiculturaArticles } from "./articlesMeliponicultura";
 import { chasReceitasArticles } from "./articlesChasReceitas";
 import { paisagismoHortaArticles } from "./articlesPaisagismoHorta";
+import { expansaoMeliPaisagismoArticles } from "./articlesExpansaoMeliPaisagismo";
+import { expansaoChasPlantasArticles } from "./articlesExpansaoChasPlantas";
 
 export type {
   Author,
@@ -21,6 +23,7 @@ export const articleCategories: Array<ArticleCategory | "Todos"> = [
   "Chás",
   "Receitas Naturais",
   "Paisagismo",
+  "Plantas e Flores",
   "Frutas e Horta",
 ];
 
@@ -28,6 +31,8 @@ export const articles = [
   ...meliponiculturaArticles,
   ...chasReceitasArticles,
   ...paisagismoHortaArticles,
+  ...expansaoMeliPaisagismoArticles,
+  ...expansaoChasPlantasArticles,
 ];
 
 export interface GalleryPhoto {
@@ -122,5 +127,68 @@ export const galleryPhotos: GalleryPhoto[] = [
     caption: "Poda de renovação de alecrim e preparo de mudas em vasos de barro.",
     location: "Estufa & Cultivo",
     aspect: "portrait",
+  },
+  {
+    src: mediaAssets.mandacaiaEntrance,
+    alt: "Abelha mandaçaia pousada no tubo estriado de barro na entrada da caixa de madeira",
+    caption: "Entrada raiada de barro típica da Melipona quadrifasciata (mandaçaia).",
+    location: "Meliponicultura",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.baitHiveForest,
+    alt: "Ninho-isca artesanal preso ao tronco de árvore nativa em mata sombreada",
+    caption: "Instalação ética de ninho-isca em sombra ventilada durante a enxameação.",
+    location: "Manejo Ético",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.nativeHoneyPots,
+    alt: "Potes de mel de cerume escuro dentro de caixa racional de abelhas sem ferrão",
+    caption: "Potes globulares de mel e pólen fermentado (samburá) típicos de ANSF.",
+    location: "Meliponário",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.pollinatorHotel,
+    alt: "Hotel rústico para insetos polinizadores com bambus ocos e blocos de madeira furados",
+    caption: "Abrigo complementar para abelhas solitárias em jardins urbanos sem venenos.",
+    location: "Paisagismo",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.hibiscusTeaRuby,
+    alt: "Bule de vidro e xícara com chá vermelho-rubi de hibisco e cálices secos",
+    caption: "Infusão rubi de Hibiscus sabdariffa preparada sem fervura prolongada.",
+    location: "Chás e Infusões",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.freshMintTea,
+    alt: "Folhas frescas de hortelã em cerâmica ao lado de infusão clara e vaso de barro",
+    caption: "Hortelã cultivada em vaso próprio pronta para infusão digestiva fresca.",
+    location: "Chás e Horta",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.ervaBaleeiraBranch,
+    alt: "Ramos frescos de erva-baleeira com folhas verdes serrilhadas e flores brancas",
+    caption: "Varronia curassavica, espécie nativa da Mata Atlântica incluída na RENISUS.",
+    location: "Plantas e Flores",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.rosemaryInfusion,
+    alt: "Ramos frescos de alecrim amarrados com barbante ao lado de infusão âmbar",
+    caption: "Alecrim (Salvia rosmarinus) colhido pela manhã para secagem à sombra.",
+    location: "Plantas e Flores",
+    aspect: "standard",
+  },
+  {
+    src: mediaAssets.oraProNobisCuttings,
+    alt: "Mudas de ora-pro-nóbis propagadas em vasos de barro sobre bancada rústica",
+    caption: "Estacas caulinares de Pereskia aculeata prontas para enraizamento leve.",
+    location: "Frutas e Horta",
+    aspect: "standard",
   },
 ];

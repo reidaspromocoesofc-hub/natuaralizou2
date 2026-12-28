@@ -140,12 +140,12 @@ export function Home() {
                       Mais de 3.000 URLs auditadas no acervo histórico
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-ink-light">
-                      Veja como duplicatas, variações rasas de chás e pautas fora do foco botânico foram consolidadas em 12 guias completos conforme as diretrizes do Google.
+                      Veja como duplicatas, variações rasas de chás e pautas fora do foco botânico foram consolidadas em {articles.length} guias completos com redirecionamentos 301 diretos.
                     </p>
                     <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/10 pt-5 text-xs">
                       <div>
                         <dt className="text-ink-light">Guias pilares</dt>
-                        <dd className="mt-1 font-mono text-xl tabular-nums text-forest">12</dd>
+                        <dd className="mt-1 font-mono text-xl tabular-nums text-forest">{articles.length}</dd>
                       </div>
                       <div>
                         <dt className="text-ink-light">URLs mapeadas</dt>

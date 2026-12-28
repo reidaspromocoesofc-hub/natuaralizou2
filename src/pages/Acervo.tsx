@@ -5,6 +5,9 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { SeoHead } from "../components/SeoHead";
 import { ARCHIVE_SUMMARY, archiveEntries } from "../data/acervo";
+import { articles } from "../data/articles";
+import { redirectRules } from "../data/redirects";
+import { auditRedirects } from "../lib/redirects";
 import {
   filterArchiveEntries,
   type ArchiveStatus,
@@ -25,6 +28,7 @@ const categoryOptions: Array<ArticleCategory | "Fora do foco" | "Todos"> = [
   "Chás",
   "Receitas Naturais",
   "Paisagismo",
+  "Plantas e Flores",
   "Frutas e Horta",
   "Fora do foco",
 ];
@@ -49,6 +53,15 @@ export function Acervo() {
       removido: archiveEntries.filter((e) => e.status === "removido").length,
     };
   }, []);
+
+  const redirectAudit = useMemo(
+    () =>
+      auditRedirects(
+        redirectRules,
+        new Set(articles.map((article) => article.slug))
+      ),
+    []
+  );
 
   const filteredEntries = useMemo(
     () => filterArchiveEntries(archiveEntries, statusFilter, categoryFilter, query),
@@ -78,7 +91,15 @@ export function Acervo() {
             <strong className="font-mono font-medium tabular-nums text-ink">
               {ARCHIVE_SUMMARY.totalArchivedUrls.toLocaleString("pt-BR")}
             </strong>{" "}
-            URLs HTML. Abaixo você acompanha como esse histórico foi auditado, consolidado em 12 guias completos e limpo conforme as diretrizes de qualidade do Google.
+            URLs HTML. Abaixo você acompanha como esse histórico foi auditado, consolidado em{" "}
+            <strong className="font-mono font-medium tabular-nums text-ink">
+              {counts.publicado}
+            </strong>{" "}
+            guias completos e conectado por{" "}
+            <strong className="font-mono font-medium tabular-nums text-ink">
+              {redirectAudit.totalRules}
+            </strong>{" "}
+            redirecionamentos 301 diretos — sem cadeias nem duplos redirects.
           </p>
         </section>
 
@@ -93,10 +114,10 @@ export function Acervo() {
                 Critério anti-spam e E-E-A-T
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-light">
-                Em alinhamento com o Google Search Essentials e as políticas contra spam (2024–2026), páginas repetidas com sufixo <code className="font-mono text-xs text-ink">-2</code>, variações rasas do mesmo chá e textos fora do nicho botânico foram consolidados ou podados. Em vez de volume artificial (<em>scaled content abuse</em>), priorizamos guias completos de 700 a 1.000 palavras com revisão técnica e avisos claros em temas de saúde.
+                Em alinhamento com o Google Search Essentials e as políticas contra spam (2024–2026), páginas repetidas com sufixo <code className="font-mono text-xs text-ink">-2</code>, variações rasas do mesmo chá e textos fora do nicho botânico foram consolidados ou podados. Cada URL antiga redireciona em um único salto direto para seu artigo pilar final.
               </p>
 
-              <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-ink/10 pt-5">
+              <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-ink/10 pt-5 sm:grid-cols-4 lg:grid-cols-2">
                 <div>
                   <dt className="text-xs text-ink-light">Publicados</dt>
                   <dd className="mt-1 font-mono text-2xl tabular-nums text-forest">
@@ -104,9 +125,15 @@ export function Acervo() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-ink-light">Consolidados</dt>
+                  <dt className="text-xs text-ink-light">Redirects 301 diretos</dt>
                   <dd className="mt-1 font-mono text-2xl tabular-nums text-honey">
-                    {counts.consolidado}
+                    {redirectAudit.totalRules}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-ink-light">Cadeias / duplos</dt>
+                  <dd className="mt-1 font-mono text-2xl tabular-nums text-forest">
+                    {redirectAudit.chains.length + redirectAudit.cycles.length}
                   </dd>
                 </div>
                 <div>
@@ -269,6 +296,11 @@ export function Acervo() {
                           <p className="mt-1 break-all font-mono text-[11px] text-ink-light/85">
                             /{entry.slug}
                           </p>
+                          {entry.status === "consolidado" && entry.targetSlug && (
+                            <p className="mt-1 break-all font-mono text-[11px] text-forest">
+                              → /post/{entry.targetSlug}
+                            </p>
+                          )}
                         </td>
                         <td className="py-4 pr-4 text-ink-light whitespace-nowrap">
                           {entry.category}
@@ -277,7 +309,12 @@ export function Acervo() {
                           {entry.year}
                         </td>
                         <td className={cn("py-4 pr-4 text-xs whitespace-nowrap", statusMeta.tone)}>
-                          {statusMeta.text}
+                          <div>{statusMeta.text}</div>
+                          {entry.status === "consolidado" && (
+                            <div className="mt-0.5 font-mono text-[10px] font-normal text-ink-light">
+                              301 direto · 1 salto
+                            </div>
+                          )}
                         </td>
                         <td className="py-4 text-xs leading-relaxed text-ink-light max-w-sm">
                           {entry.note}
